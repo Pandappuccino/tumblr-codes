@@ -199,7 +199,7 @@ There is a little code snippet at the bottom of the page that generates the litt
 					font-weight: bold;
 					display: block;
 					border-bottom: 1px solid;
-					padding-bottom: 2px;
+					padding: 2px;
 				}
 			
 				.taglist {
