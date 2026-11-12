@@ -1,0 +1,503 @@
+<!DOCTYPE html>
+<!--
+
+TUMBLR PAGE 02: TAGGED LIBRARY
+Code by Pandappuccino
+
+CREDITS:
+normalize.css by necolas
+Isotope Multi-Filtering by Magnus Themes
+
+RULES:
+You may edit this code to suit your needs.
+You may NOT repost this code or your edits.
+You may NOT remove the credit.
+
+The AO3 Outage of 2026 is hitting us all hard, huh? I made this because I love the tag system and I love isotope filters.
+
+There is a little code snippet at the bottom of the page that generates the little icons on each tag, so you don't have to add them manually!
+
+-->
+<html lang="en">
+	<head>
+		<meta charset="UTF-8">
+		<title>{Title}</title>
+    <link rel="shortcut icon" href="{favicon}">
+		<meta name="description" content="{MetaDescription}"/>
+		<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+		<!-- FontAwesome 7 Free -->
+		<script src="https://kit.fontawesome.com/b6a222e7c8.js" crossorigin="anonymous"></script>
+
+		<!-- Google Fonts -->
+		<link rel="preconnect" href="https://fonts.googleapis.com">
+		<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+		<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@300..700&family=Italiana&display=swap" rel="stylesheet">
+
+		<!-- Normalize.css -->
+		<link href="https://necolas.github.io/normalize.css/7.0.0/normalize.css" rel="stylesheet">
+
+		<!-- Isotope Multi-Filtering -->
+		<script src="https://ajax.googleapis.com/ajax/libs/jquery/1.8.3/jquery.min.js"></script>
+		<script src="https://unpkg.com/isotope-layout@3/dist/isotope.pkgd.min.js"></script>
+		<script src="https://static.tumblr.com/p0knose/FpAp5c11c/magnusthemes.combofilters.js"></script>
+
+		<style>
+			@keyframes lazyload {
+        0%   {opacity: 0;}
+        100% {opacity: 1;}
+      }
+
+			* {
+			  box-sizing: border-box!important;
+			}
+			
+			:root {
+				font-size: 12px;
+			
+				/* FONT COLORS: Adjust the variables in the CSS to either "--textLight" or "--textDark" if the visibility on the tags is poor. */
+				--textLight: #eff8ef;
+				--textDark: #21070f;
+			
+				/* PAGE COLORS: Edit these values to change color values. Default colors are from https://www.tumblr.com/color-palettes/832827371868585984/an-unsettling-poinsettia-submitted */
+				--bg: #1e5a36;
+				--card: #e7cfa9;
+				--linkHover: #5c918d;
+				--filter: #f795a4;
+				--tag: #f795a4;
+				--tagFandom: #1e5a36;
+				--tagShip: #e33771;
+				--tagChara: #1e5a36;
+				--tagWarning: #c7001b;
+			}
+			
+			html, body {
+			  margin: 0!important;
+			  padding: 0!important;
+			}
+			
+			body {
+				font-family: 'Fredoka', sans-serif;
+				background-color: var(--bg);
+				color: var(--textDark);
+				animation: lazyLoad 0.7s forwards;
+			}
+			
+			a {
+				text-decoration: none;
+			}
+			
+			#nav, #filters, #library {
+				width: 900px;
+				margin: 8px auto;
+				padding: 4px;
+			}
+			
+			#nav {
+				border-bottom: 1px solid;
+				text-align: center;
+				color: var(--textLight);
+			
+				h1 {
+					font-family: 'Italiana', serif;
+					text-transform: uppercase;
+					font-weight: bold;
+					font-size: 2.5rem;
+				}
+			
+				#links {
+					display: flex;
+					flex-flow: row wrap;
+					justify-content: space-evenly;
+			
+					a {
+						display: block;
+						width: 120px;
+						padding: 8px;
+						color: inherit;
+					}
+			
+					a:hover {
+						background: var(--linkHover);
+						color: var(--textDark);
+					}
+				}
+			}
+			
+			#filters {
+				display: flex;
+				flex-flow: row wrap;
+				justify-content: space-evenly;
+				align-items: start;
+				text-align: center;
+				color: var(--textLight);
+				border-bottom: 1px solid;
+				padding-bottom: 16px;
+			
+				.filterSet {
+					width: 200px;
+			
+					p {
+						font-size: 16px;
+						margin: 0;
+						padding: 0;
+					}
+				
+					ul.filter {
+						list-style-type: none;
+						margin: 0;
+						padding: 0;
+						display: flex;
+						flex-flow: row wrap;
+						justify-content: space-evenly;
+				
+						a {
+							display: block;
+							margin: 2px;
+							padding: 4px 8px;
+							border-radius: 16px;
+							color: var(--textLight);
+							border: 1px solid;
+						}
+				
+						a:hover, a.selected {
+							background: var(--filter);
+							border-color: var(--filter);
+							color: var(--textDark);
+						}
+					}
+				}
+			}
+			
+			a.fic {
+				background-color: var(--card);
+				position: relative;
+				display: block;
+				width: 24%;
+				padding: 16px;
+				border-radius: 8px;
+				border: 1px solid;
+				color: inherit;
+				margin: 0.35%;
+				transition: all 0.4s;
+			
+				div.rating {
+					height: 18px;
+					width: 18px;
+					line-height: 18px;
+					border-radius: 32px;
+					position: absolute;
+					top: 8px;
+					right: 8px;
+					text-align: center;
+					font-weight: bold;
+				}
+			
+				span.title {
+					font-family: 'Italiana', serif;
+					font-size: 16px;
+					font-weight: bold;
+					display: block;
+					border-bottom: 1px solid;
+					padding-bottom: 2px;
+				}
+			
+				.taglist {
+					display: flex;
+					flex-flow: row wrap;
+					justify-content: start;
+					padding: 2px 0;
+					border-bottom: 1px solid;
+			
+					span.tag {
+						display: inline-block;
+						height: 20px;
+						line-height: 14px;
+						margin: 2px;
+						padding: 2px 4px;
+						border-radius: 24px;
+						background: var(--tag);
+						color: var(--textLight);
+						font-size: 10px;
+					}
+			
+					span.fandom {
+						background: var(--tagFandom);
+						color: var(--textLight);
+					}
+			
+					span.ship {
+						background: var(--tagShip);
+						color: var(--textLight);
+					}
+			
+					span.warning {
+						background: var(--tagWarning);
+						color: white;
+					}
+				}
+			
+				.summary {
+					border-bottom: 1px solid;
+					padding: 4px 0;
+				}
+			
+				.status {
+					display: flex;
+					flex-flow: row no-wrap;
+					justify-content: space-evenly;
+					font-size: 10px;
+				}
+			}
+			
+			a.fic.g div.rating {
+				background: #8cc300;
+				color: var(--textDark);
+			}
+			
+			a.fic.t div.rating {
+				background: #eddb16;
+				color: var(--textDark);
+			}
+			
+			a.fic.m div.rating {
+				background: #f08821;
+				color: var(--textLight);
+			}
+			
+			a.fic.e div.rating {
+				background: #a80506;
+				color: var(--textLight);
+			}
+			
+			a.fic:hover {
+				transform: scale(1.2);
+				z-index: 2;
+			}
+			
+			/* CREDIT: DO NOT REMOVE */
+			#credit {
+				color: var(--tag);
+				font-size: 1.5rem;
+				position: fixed;
+				bottom: 12px;
+				right: 12px;
+				transition: all 0.3s
+			}
+			
+			#credit:hover {
+				transform: scale(1.2);
+			}
+		</style>
+
+		<script>
+			// This code initializes the Isotope Filters. This should not be touched unless you know what you're doing!!
+			$(document).ready(function () {
+				var $container = $("#library"); // the container with all the elements to filter inside
+				var filters = {}; //should be outside the scope of the filtering function
+				/* --- read the documentation on isotope.metafizzy.co for more options --- */
+				var $grid = $container.isotope({
+					itemSelector: ".fic", // the elements to filter
+					percentPosition: true // put true if you use percentage widths, otherwise put false
+				});
+				$(".option-set a").click(function (e) {
+					var $this = $(this); // cache the clicked link
+					var filterAttr = "data-filter-value";
+					var filterValue = $this.attr(filterAttr); // cache the filter
+					var $optionSet = $this.parents(".option-set"); // cache the parent element
+					var group = $optionSet.attr("data-filter-group"); // cache the parent filter group
+					var filterGroup = filters[group];
+					if (!filterGroup) {
+						filterGroup = filters[group] = [];
+					}
+					var $selectAll = $optionSet.find(
+						"a[" + filterAttr + '=""]'
+					); // the 'select all' button in the current group
+					var activeClass = "selected", // the class for active links
+						exclClass = "exclusive"; // the class for exclusive groups
+					comboFiltering(
+						$this,
+						filters,
+						filterAttr,
+						filterValue,
+						$optionSet,
+						group,
+						$selectAll,
+						activeClass,
+						exclClass
+					);
+					var comboFilter = getComboFilter(filters);
+					$grid.isotope({
+						filter: comboFilter
+					});
+					$this.toggleClass(activeClass);
+					e.preventDefault();
+				});
+			});
+		</script>
+	</head>
+	<body>
+		<!-- NAVBAR -->
+		<div id="nav">
+			<h1>Page Title</h1>
+
+			<div id="links">
+				<a href="/">HOME</a>
+
+				<a href="/">PAGE 1</a>
+
+				<a href="/">PAGE 2</a>
+
+				<a href="/">PAGE 3</a>
+			</div>
+		</div>
+		
+		<!-- FILTERS -->
+		<div id="filters">
+			<div class="filterSet">
+				<p>Ratings</p>
+				<ul class="filter option-set exclusive" data-filter-group="rating">
+					<a href="#" data-filter-value="" class="selected">
+						<li>All</li>
+					</a>
+
+					<a href="#" data-filter-value=".g">
+						<li>General</li>
+					</a>
+					<a href="#" data-filter-value=".t">
+						<li>Teen</li>
+					</a>
+					<a href="#" data-filter-value=".m">
+						<li>Mature</li>
+					</a>
+					<a href="#" data-filter-value=".e">
+						<li>Explicit</li>
+					</a>
+				</ul>
+			</div>
+
+			<div class="filterSet">
+				<p>Status</p>
+				<ul class="filter option-set exclusive" data-filter-group="status">
+					<a href="#" data-filter-value="" class="selected">
+						<li>All</li>
+					</a>
+
+					<a href="#" data-filter-value=".ong">
+						<li>Ongoing</li>
+					</a>
+					<a href="#" data-filter-value=".com">
+						<li>Complete</li>
+					</a>
+					<a href="#" data-filter-value=".os">
+						<li>Oneshot</li>
+					</a>
+				</ul>
+			</div>
+		</div>
+
+		<!-- To add a new set of filters, copy this code and change the value for "data-filter-group" to your new group. When adding new filters, remember to include the period (.) in the "data-filter-value" value so it properly filters!
+
+		<div class="filterSet">
+				<p>FILTER NAME</p>
+				<ul class="filter option-set exclusive" data-filter-group="GROUPNAME">
+					<a href="#" data-filter-value="" class="selected">
+						<li>All</li>
+					</a>
+
+					<a href="#" data-filter-value=".1">
+						<li>Filter 1</li>
+					</a>
+					<a href="#" data-filter-value=".2">
+						<li>Filter 2</li>
+					</a>
+					<a href="#" data-filter-value=".3">
+						<li>Filter 3</li>
+					</a>
+				</ul>
+			</div>
+		</div>
+
+		-->
+
+		<!-- CONTAINER -->
+		<div id="library">
+			<a href="" class="fic g com"> <!-- Link to the fic here. This turns the whole card into a link. Make sure your classes match the filters you've set up! -->
+				<div class="rating">G</div> <!-- Change this to match the rating of the fic. The color will match the fic rating. -->
+				
+				<span class="title">Fic Title</span>
+
+				<!-- TAG SYSTEM: This is meant to emulate AO3 tags on fics! for regular tags, just use the "tag" class. -->
+				<div class="taglist">
+					<span class="tag fandom">Fandom Name</span> <!-- Fandom Tag: Lists the fandom. -->
+					<span class="tag warning">Warning</span> <!-- Warning Tag: Lists content warnings. -->
+					<span class="tag ship">Character/Character</span> <!-- Ship Tag: Lists one ship. -->
+					<span class="tag chara">Character</span> <!-- Character Tag: Lists additional characters. -->
+					<span class="tag">Tag</span> <!-- Standard Tag -->
+				</div>
+				<div class="summary">
+					Summarize the fic here. This can be as long as you want, the box will stretch to fit and the grid will keep everything lined up!
+				</div>
+
+				<div class="status">
+					<span>WC: XXX</span> <!-- Word count -->
+					<span>|</span>
+					<span>Completed</span> <!-- Fic status -->
+				</div>
+			</a>
+
+			<!-- TO ADD MORE FICS: Copy this entire block of code and adjust as desired!
+
+			<a href="" class="fic g com">
+				<div class="rating">G</div>
+				
+				<span class="title">Fic Title</span>
+
+				<div class="taglist">
+					<span class="tag fandom">Fandom Name</span>
+					<span class="tag warning">Warning</span>
+					<span class="tag ship">Character/Character</span>
+					<span class="tag chara">Character</span>
+					<span class="tag">Tag</span>
+				</div>
+				<div class="summary">
+					Summarize the fic here. This can be as long as you want, the box will stretch to fit and the grid will keep everything lined up!
+				</div>
+
+				<div class="status">
+					<span>WC: XXX</span>
+					<span>|</span>
+					<span>Completed</span>
+				</div>
+			</a>
+
+			-->
+			
+		</div>
+
+
+		<!-- CREDIT: DO NOT TOUCH -->
+		<a id="credit" href="https://pandappuccino.tumblr.com" title="Page Theme by Pandappuccino"><i class="fa-solid fa-mug-hot"></i></a>
+		<script>
+			// This code adds icons to the tags based on classes. You can change the icons here!
+			const tags = document.querySelectorAll('.tag');
+			var tagContent;
+			
+			tags.forEach((tag, index) => {
+				tagContent = tag.innerHTML;
+				
+				if (tag.classList.contains('fandom')) {
+					tag.innerHTML = "<i class='fa-solid fa-globe'></i> " + tagContent;
+				} else if (tag.classList.contains('ship')) {
+					tag.innerHTML = "<i class='fa-solid fa-heart'></i> " + tagContent;
+				} else if (tag.classList.contains('warning')) {
+					tag.innerHTML = "<i class='fa-solid fa-warning'></i> " + tagContent;
+				} else if (tag.classList.contains('chara')) {
+					tag.innerHTML = "<i class='fa-solid fa-user'></i> " + tagContent;
+				} else {
+					tag.innerHTML = "<i class='fa-solid fa-tag'></i> " + tagContent;
+				}
+			})
+		</script>
+	</body>
+</html>
