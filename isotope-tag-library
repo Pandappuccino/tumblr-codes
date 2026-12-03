@@ -13,7 +13,7 @@ You may edit this code to suit your needs.
 You may NOT repost this code or your edits.
 You may NOT remove the credit.
 
-The AO3 Outage of 2026 is hitting us all hard, huh? I made this because I love the tag system and I love isotope filters.
+The AO3 Outage of 2026 hit us all hard, huh? I made this because I love the tag system and I love isotope filters. The filter container stays at the top of the page if you scroll, so there's no need to scroll back up if you have a ton of fics!
 
 There is a little code snippet at the bottom of the page that generates the little icons on each tag, so you don't have to add them manually!
 
@@ -125,6 +125,10 @@ There is a little code snippet at the bottom of the page that generates the litt
 			}
 			
 			#filters {
+				position: sticky;
+				top: 0;
+				z-index: 3;
+				background: var(--bg);
 				display: flex;
 				flex-flow: row wrap;
 				justify-content: space-evenly;
@@ -173,7 +177,7 @@ There is a little code snippet at the bottom of the page that generates the litt
 				background-color: var(--card);
 				position: relative;
 				display: block;
-				width: 24%;
+				width: clamp(24%, 200px, 300px);
 				padding: 16px;
 				border-radius: 8px;
 				border: 1px solid;
@@ -199,7 +203,7 @@ There is a little code snippet at the bottom of the page that generates the litt
 					font-weight: bold;
 					display: block;
 					border-bottom: 1px solid;
-					padding: 2px;
+					padding-bottom: 2px;
 				}
 			
 				.taglist {
@@ -272,11 +276,28 @@ There is a little code snippet at the bottom of the page that generates the litt
 			
 			a.fic:hover {
 				transform: scale(1.2);
-				z-index: 2;
+				z-index: 5;
+			}
+
+			a.fic.g:hover {
+				box-shadow: 0px 0px 10px #8cc300;
+			}
+
+			a.fic.t:hover {
+				box-shadow: 0px 0px 10px #eddb16;
+			}
+
+			a.fic.m:hover {
+				box-shadow: 0px 0px 10px #f08821;
+			}
+
+			a.fic.e:hover {
+				box-shadow: 0px 0px 10px #a80506;
 			}
 			
 			/* CREDIT: DO NOT REMOVE */
 			#credit {
+				z-index: 30;
 				color: var(--tag);
 				font-size: 1.5rem;
 				position: fixed;
@@ -348,7 +369,7 @@ There is a little code snippet at the bottom of the page that generates the litt
 
 				<a href="/">PAGE 2</a>
 
-				<a href="/">PAGE 3</a>
+				<a href="/">PAGE 3</a> <!-- You can include more links, if you want. -->
 			</div>
 		</div>
 		
@@ -478,6 +499,8 @@ There is a little code snippet at the bottom of the page that generates the litt
 
 		<!-- CREDIT: DO NOT TOUCH -->
 		<a id="credit" href="https://pandappuccino.tumblr.com" title="Page Theme by Pandappuccino"><i class="fa-solid fa-mug-hot"></i></a>
+
+		
 		<script>
 			// This code adds icons to the tags based on classes. You can change the icons here!
 			const tags = document.querySelectorAll('.tag');
